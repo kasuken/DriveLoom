@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DriveLoom: three interlocking storage layers</title>
+  <rect width="64" height="64" rx="13" fill="#112a35"/>
+  <path d="M9 22 32 10 55 22 32 34Z" fill="#aff7b8"/>
+  <path d="m9 30 7-4 16 8 16-8 7 4-23 12Z" fill="#52d0b1"/>
+  <path d="m9 40 7-4 16 8 16-8 7 4-23 12Z" fill="#baebff"/>
+</svg>

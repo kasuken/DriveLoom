@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DriveLoom.App/DriveLoom.App.csproj" />
+    <Project Path="src/DriveLoom.Bridge/DriveLoom.Bridge.csproj" />
+    <Project Path="src/DriveLoom.Core/DriveLoom.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DriveLoom.Tests/DriveLoom.Tests.csproj" />
+  </Folder>
+</Solution>

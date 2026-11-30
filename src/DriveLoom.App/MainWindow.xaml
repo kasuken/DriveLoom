@@ -1,0 +1,212 @@
+<Window x:Class="DriveLoom.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:DriveLoom.App"
+    Title="DriveLoom" Icon="driveloom.ico" Width="1152" Height="780" MinWidth="830" MinHeight="620"
+    WindowStartupLocation="CenterScreen" Background="#F4F7F5" Foreground="#142F39"
+    FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#15323C"/>
+      <Setter Property="BorderBrush" Value="#A7BAB9"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="13,7"/><Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#217C71"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#1474B2"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".75"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#163E47"/><Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="BorderBrush" Value="#163E47"/>
+    </Style>
+    <Style x:Key="Kicker" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Consolas"/><Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#466267"/><Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="16"/>
+      <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#CAD8D6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style TargetType="DataGrid">
+      <Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="CanUserAddRows" Value="False"/><Setter Property="CanUserDeleteRows" Value="False"/>
+      <Setter Property="SelectionMode" Value="Single"/><Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#E2EAE8"/>
+      <Setter Property="BorderBrush" Value="#CAD8D6"/><Setter Property="Background" Value="White"/>
+      <Setter Property="RowHeight" Value="34"/><Setter Property="AlternatingRowBackground" Value="#F6FAF8"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="#E8F0ED"/><Setter Property="Foreground" Value="#29434B"/>
+      <Setter Property="Padding" Value="5,8"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#F4F7F5">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#102832" Padding="16,23">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal"><Image Source="{StaticResource Brand}" Width="36" Height="36"/>
+            <TextBlock Text="DriveLoom" Foreground="White" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="21" Margin="6,0,0,0"/></StackPanel>
+          <TextBlock Text="DISK WORKBENCH" Foreground="#A1C2BE" FontFamily="Consolas" Margin="8,36,0,12" FontSize="12"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="8,0,0,0">
+          <Border Height="1" Background="#36515A" Margin="0,0,0,12"/>
+          <TextBlock Text="LOCAL  /  OFFLINE" Foreground="#AFF7B8" FontFamily="Consolas" FontSize="12"/>
+          <TextBlock Text="Windows desktop" Foreground="#B6CBCB" FontSize="12" Margin="0,4"/>
+        </StackPanel>
+        <ListBox x:Name="Nav" SelectionChanged="Navigate" Background="Transparent" BorderThickness="0" Foreground="#E3EEEB"
+                 AutomationProperties.Name="Workspace navigation" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#E3EEEB"/><Setter Property="Margin" Value="0,2"/><Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+              <Border x:Name="Bg" Padding="{TemplateBinding Padding}" CornerRadius="4" Background="Transparent">
+                <ContentPresenter/></Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#253F48"/></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bg" Property="Background" Value="#34585B"/>
+                  <Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+          </Style></ListBox.ItemContainerStyle>
+          <ListBoxItem>Storage map</ListBoxItem><ListBoxItem>Findings</ListBoxItem><ListBoxItem>Duplicates</ListBoxItem>
+          <ListBoxItem>Growth</ListBoxItem><ListBoxItem>Recovery</ListBoxItem><ListBoxItem>Assistant</ListBoxItem>
+        </ListBox>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" Margin="25,20,25,12">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="RescanButton" Content="_Rescan" Click="Rescan" IsEnabled="False"/>
+          <Button x:Name="CancelButton" Content="_Cancel scan" Click="CancelScan" Visibility="Collapsed"/>
+          <Button x:Name="FolderButton" Content="_Choose folder..." Click="ChooseFolder" Style="{StaticResource Primary}" Margin="0"/>
+        </StackPanel>
+        <StackPanel><TextBlock x:Name="Eyebrow" Text="01  /  WORKSPACE" Style="{StaticResource Kicker}"/>
+          <TextBlock x:Name="PageTitle" Text="Storage map" FontSize="30" FontWeight="SemiBold"/></StackPanel>
+      </DockPanel>
+      <DockPanel Grid.Row="1" Margin="0,10,0,14">
+        <CheckBox DockPanel.Dock="Right" x:Name="HashBox" Content="Find duplicates" VerticalAlignment="Center"
+                  ToolTip="On the next scan, read eligible equal-size files to compare SHA-256 hashes."/>
+        <TextBlock x:Name="ScopeLabel" Text="No folder selected" Foreground="#49616A" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+      </DockPanel>
+      <UniformGrid Grid.Row="2" Columns="3" Margin="0,0,0,15">
+        <Border Style="{StaticResource Card}" Margin="0,0,5,0"><StackPanel>
+          <TextBlock Style="{StaticResource Kicker}" Text="MAPPED SIZE"/><TextBlock x:Name="SizeMetric" Text="—" FontSize="23" FontWeight="SemiBold"/>
+        </StackPanel></Border>
+        <Border Style="{StaticResource Card}" Margin="5,0"><StackPanel>
+          <TextBlock Style="{StaticResource Kicker}" Text="FILES SEEN"/><TextBlock x:Name="FileMetric" Text="—" FontSize="23" FontWeight="SemiBold"/>
+        </StackPanel></Border>
+        <Border Style="{StaticResource Card}" Margin="5,0,0,0"><StackPanel>
+          <TextBlock Style="{StaticResource Kicker}" Text="SCAN FINDINGS"/><TextBlock x:Name="FindingMetric" Text="—" FontSize="23" FontWeight="SemiBold"/>
+        </StackPanel></Border>
+      </UniformGrid>
+      <Grid Grid.Row="3">
+        <Border x:Name="MapPage" Style="{StaticResource Card}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <Button DockPanel.Dock="Right" x:Name="UpButton" Click="MapUp" Content="↑  Up" IsEnabled="False" Margin="0"/>
+              <StackPanel><TextBlock Style="{StaticResource Kicker}" Text="FOLDER COMPOSITION"/>
+                <TextBlock x:Name="MapHeading" Text="Size by folder and file" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="MapDetail" DockPanel.Dock="Bottom" Text="Tile area represents logical bytes, not allocated disk space." Foreground="#49616A" Margin="0,9,0,0" TextWrapping="Wrap"/>
+            <Grid>
+              <local:TileMap x:Name="Tiles"/>
+              <StackPanel x:Name="Welcome" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="440">
+                <Image Source="{StaticResource Brand}" Width="50" Height="50" HorizontalAlignment="Left"/>
+                <TextBlock Text="What's taking up space?" FontSize="24" FontWeight="SemiBold" Margin="0,9,0,4"/>
+                <TextBlock Text="Choose a local folder to map its contents. A scan only reads files; nothing is moved without your review." TextWrapping="Wrap" Foreground="#49616A"/>
+                <Button x:Name="SampleButton" Click="LoadSample" Content="Explore a sample map" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+              </StackPanel>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <DockPanel x:Name="FindingsPage" Visibility="Collapsed">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <CheckBox x:Name="EligibleOnly" DockPanel.Dock="Right" Content="Reviewable only" VerticalAlignment="Center" Margin="10,0,0,0" Click="FilterChanged"/>
+            <Label DockPanel.Dock="Left" Content="_Filter" Target="{Binding ElementName=FilterBox}"/>
+            <TextBox x:Name="FilterBox" Padding="7" AutomationProperties.Name="Filter findings by category or path" ToolTip="Filter by category or path" TextChanged="FilterChanged"/>
+          </DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"><TextBlock x:Name="FindingDetail" TextWrapping="Wrap" Foreground="#39565A"/>
+            <WrapPanel Margin="0,8,0,0"><Button x:Name="StageButton" Content="Review move to vault..." Click="Stage" IsEnabled="False"/>
+              <Button x:Name="OutlineButton" Content="Preview session outline" Click="PreviewOutline" Visibility="Collapsed"/>
+              <Button x:Name="BackupButton" Content="Back up session..." Click="BackupSession" Visibility="Collapsed"/>
+              <Button x:Name="OptimizeButton" Content="Compress with NTFS..." Click="CompressPackage" Visibility="Collapsed"/>
+              <Button x:Name="ExpandButton" Content="Remove compression..." Click="ExpandPackage" Visibility="Collapsed"/>
+              <Button x:Name="RevealButton" Content="Show in Explorer" Click="Reveal" IsEnabled="False"/>
+            </WrapPanel></StackPanel>
+          <DataGrid x:Name="FindingsGrid" SelectionChanged="FindingSelected" AutomationProperties.Name="Scan findings">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="1.2*"/>
+              <DataGridTextColumn Header="Location within scan" Binding="{Binding Relative}" Width="2.4*"/>
+              <DataGridTextColumn Header="Size" Binding="{Binding Size}" SortMemberPath="Bytes" Width="90"/>
+              <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="85"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+        <DockPanel x:Name="DuplicatesPage" Visibility="Collapsed">
+          <TextBlock x:Name="DuplicateInfo" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,10"/>
+          <DataGrid x:Name="DupGrid" AutomationProperties.Name="Matching files"><DataGrid.Columns>
+            <DataGridTextColumn Header="Keep this copy" Binding="{Binding Keeper}" Width="*"/>
+            <DataGridTextColumn Header="Matching copy" Binding="{Binding Copy}" Width="*"/>
+            <DataGridTextColumn Header="Each" Binding="{Binding Size}" Width="90"/>
+          </DataGrid.Columns></DataGrid>
+        </DockPanel>
+        <DockPanel x:Name="GrowthPage" Visibility="Collapsed">
+          <TextBlock DockPanel.Dock="Top" Text="The last 12 completed measurements of this folder. Differences reflect what each scan could read." TextWrapping="Wrap" Margin="0,0,0,10"/>
+          <DataGrid x:Name="GrowthGrid" AutomationProperties.Name="Folder measurements"><DataGrid.Columns>
+            <DataGridTextColumn Header="Measured (local)" Binding="{Binding Time}" Width="*"/>
+            <DataGridTextColumn Header="Mapped size" Binding="{Binding Size}" Width="*"/><DataGridTextColumn Header="Since previous" Binding="{Binding Change}" Width="*"/>
+            <DataGridTextColumn Header="Files" Binding="{Binding Files}" Width="*"/>
+            <DataGridTextColumn Header="Skipped" Binding="{Binding Skipped}" Width="*"/>
+          </DataGrid.Columns></DataGrid>
+        </DockPanel>
+        <DockPanel x:Name="RecoveryPage" Visibility="Collapsed">
+          <TextBlock DockPanel.Dock="Top" Text="Staging moves a file into a private, same-volume vault. It does not free drive space. Restore never overwrites an existing file." TextWrapping="Wrap" Margin="0,0,0,9"/>
+          <WrapPanel DockPanel.Dock="Bottom" Margin="0,9,0,0">
+            <Button x:Name="RestoreButton" Content="Restore selected file..." IsEnabled="False" Click="Restore"/>
+            <Button Content="Restore session backup..." Click="RestoreBackup"/>
+          </WrapPanel>
+          <DataGrid x:Name="RecoveryGrid" SelectionChanged="RecoverySelected" AutomationProperties.Name="Recovery history"><DataGrid.Columns>
+            <DataGridTextColumn Header="Original path" Binding="{Binding Entry.OriginalPath}" Width="2*"/>
+            <DataGridTextColumn Header="Staged" Binding="{Binding Time}" Width="1.1*"/><DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="80"/>
+            <DataGridTextColumn Header="State" Binding="{Binding State}" Width="85"/>
+          </DataGrid.Columns></DataGrid>
+        </DockPanel>
+        <ScrollViewer x:Name="AssistantPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+          <StackPanel><Border Style="{StaticResource Card}"><StackPanel>
+            <TextBlock Style="{StaticResource Kicker}" Text="LOCAL AGENT INBOX"/>
+            <TextBlock x:Name="RequestLabel" TextWrapping="Wrap" Margin="0,8"/>
+            <WrapPanel><Button Content="Refresh inbox" Click="RefreshInbox"/>
+              <Button x:Name="ReviewRequestButton" Content="Review findings" Click="ReviewRequest"/>
+              <Button x:Name="DismissButton" Content="Dismiss" Click="DismissRequest"/></WrapPanel>
+          </StackPanel></Border>
+          <Border Style="{StaticResource Card}" Margin="0,10,0,0"><StackPanel>
+            <TextBlock Style="{StaticResource Kicker}" Text="SESSION ASSISTANT"/>
+            <CheckBox x:Name="Scheduled" Content="Rescan the chosen folder every hour" Margin="0,10,0,6" Click="ScheduleChanged"/>
+            <TextBlock Text="Read-only. While DriveLoom is open, including in the tray. Skips battery power and active build or container processes." TextWrapping="Wrap" Foreground="#49616A"/>
+            <Button Content="Send to notification area" Click="SendToTray" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+          </StackPanel></Border>
+          <Border Style="{StaticResource Card}" Margin="0,10,0,0"><StackPanel>
+            <TextBlock Style="{StaticResource Kicker}" Text="WINDOWS SEARCH"/>
+            <TextBlock Text="Manage indexing exclusions in Windows itself. DriveLoom does not change indexing or system policy." TextWrapping="Wrap" Foreground="#49616A" Margin="0,8"/>
+            <Button Content="Open Windows Search settings" Click="OpenIndexSettings" HorizontalAlignment="Left"/>
+          </StackPanel></Border></StackPanel>
+        </ScrollViewer>
+      </Grid>
+      <DockPanel Grid.Row="4" Margin="0,9,0,0">
+        <ProgressBar x:Name="BusyBar" DockPanel.Dock="Right" IsIndeterminate="True" Width="65" Height="5" Margin="10,0,0,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="StatusLine" Foreground="#39565A" FontSize="12" TextWrapping="Wrap" Text="Ready. No scan runs until you choose a folder." AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <Authors>DriveLoom contributors</Authors>
+    <Product>DriveLoom</Product>
+    <RepositoryUrl>https://github.com/kasuken/DriveLoom</RepositoryUrl>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>
